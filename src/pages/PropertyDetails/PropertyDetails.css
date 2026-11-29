@@ -1,0 +1,722 @@
+.property-details-page {
+  padding: 32px 0 60px;
+}
+
+.property-not-found {
+  padding: 90px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+
+.details-top-nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 22px;
+  flex-wrap: wrap;
+}
+
+.back-link-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--emerald-900);
+  padding: 8px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-secondary);
+  border: 1px solid var(--border-light);
+}
+
+.back-link-btn:hover {
+  border-color: var(--gold-500);
+}
+
+.breadcrumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  flex-wrap: wrap;
+}
+
+.breadcrumbs a:hover {
+  color: var(--emerald-900);
+}
+
+.breadcrumb-current {
+  color: var(--text-primary);
+  font-weight: 600;
+}
+
+.details-header-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 28px 32px;
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 28px;
+  margin-bottom: 28px;
+  flex-wrap: wrap;
+}
+
+.details-header-left {
+  flex: 1;
+  min-width: 300px;
+}
+
+.details-badges-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 12px;
+  flex-wrap: wrap;
+}
+
+.complex-pill {
+  font-size: 0.76rem;
+  font-weight: 700;
+  color: var(--gold-600);
+  background: var(--gold-100);
+  padding: 5px 12px;
+  border-radius: 999px;
+}
+
+.details-main-title {
+  font-size: clamp(1.75rem, 2.8vw, 2.45rem);
+  color: var(--emerald-900);
+  margin-bottom: 10px;
+}
+
+.details-location-line {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.96rem;
+  color: var(--text-secondary);
+  font-weight: 500;
+}
+
+.location-pin-gold {
+  color: var(--gold-600);
+}
+
+.details-header-right {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.details-price-box {
+  text-align: right;
+}
+
+.details-price-main {
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--emerald-900);
+  line-height: 1.1;
+}
+
+.details-price-sub {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+
+.details-quick-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+/* Main Grid */
+.details-main-grid {
+  display: grid;
+  grid-template-columns: 1fr 390px;
+  gap: 32px;
+  align-items: start;
+}
+
+.details-left-col {
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+/* Gallery */
+.gallery-showcase {
+  background: var(--bg-secondary);
+  padding: 16px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.gallery-main-stage {
+  position: relative;
+  height: 480px;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--emerald-950);
+}
+
+.gallery-main-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  cursor: zoom-in;
+}
+
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.9);
+  color: var(--emerald-900);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: var(--shadow-md);
+  transition: var(--transition);
+}
+
+.gallery-arrow:hover {
+  background: var(--gold-500);
+  color: #ffffff;
+}
+
+.gallery-arrow-left {
+  left: 16px;
+}
+
+.gallery-arrow-right {
+  right: 16px;
+}
+
+.gallery-fullscreen-btn {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  background: rgba(15, 41, 34, 0.88);
+  backdrop-filter: blur(8px);
+  color: #ffffff;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  font-weight: 600;
+}
+
+.gallery-fullscreen-btn:hover {
+  background: var(--gold-500);
+  color: var(--emerald-950);
+}
+
+.gallery-thumbs-row {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+  overflow-x: auto;
+  padding-bottom: 4px;
+}
+
+.gallery-thumb-btn {
+  width: 110px;
+  height: 76px;
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  border: 2.5px solid transparent;
+  opacity: 0.65;
+  transition: var(--transition);
+  flex-shrink: 0;
+}
+
+.gallery-thumb-btn.active,
+.gallery-thumb-btn:hover {
+  opacity: 1;
+  border-color: var(--gold-500);
+}
+
+.gallery-thumb-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Metrics Strip */
+.key-metrics-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+}
+
+.metric-box {
+  background: var(--bg-secondary);
+  padding: 20px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.metric-icon {
+  color: var(--gold-600);
+}
+
+.metric-val {
+  display: block;
+  font-size: 1.22rem;
+  font-weight: 800;
+  color: var(--emerald-900);
+}
+
+.metric-lbl {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+/* Content Cards */
+.details-content-card {
+  background: var(--bg-secondary);
+  padding: 30px 32px;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--border-light);
+  box-shadow: var(--shadow-sm);
+}
+
+.card-block-title {
+  font-size: 1.65rem;
+  color: var(--emerald-900);
+  margin-bottom: 16px;
+}
+
+.property-full-description {
+  font-size: 1rem;
+  color: var(--text-secondary);
+  line-height: 1.75;
+  margin-bottom: 24px;
+}
+
+.details-features-block h3 {
+  font-size: 1.25rem;
+  color: var(--emerald-900);
+  margin-bottom: 14px;
+}
+
+.details-features-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.details-feature-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  background: var(--bg-primary);
+  border-radius: var(--radius-sm);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--emerald-900);
+}
+
+.details-feature-item svg {
+  color: var(--gold-600);
+  flex-shrink: 0;
+}
+
+/* Technical Specs Table */
+.specs-table-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px 32px;
+}
+
+.spec-row {
+  display: flex;
+  justify-content: space-between;
+  padding-bottom: 10px;
+  border-bottom: 1px dashed var(--border-light);
+  font-size: 0.92rem;
+}
+
+.spec-row span {
+  color: var(--text-muted);
+}
+
+.spec-row strong {
+  color: var(--text-primary);
+  text-align: right;
+}
+
+/* Mortgage Card */
+.mortgage-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 20px;
+}
+
+.mortgage-icon {
+  color: var(--gold-600);
+}
+
+.mortgage-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 0.9fr;
+  gap: 28px;
+  align-items: center;
+}
+
+.mortgage-sliders {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.slider-control {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.slider-label-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.88rem;
+}
+
+.slider-control input[type='range'] {
+  width: 100%;
+  accent-color: var(--emerald-900);
+  cursor: pointer;
+}
+
+.mortgage-summary-box {
+  background: var(--emerald-900);
+  color: #ffffff;
+  padding: 24px;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--gold-500);
+}
+
+.mortgage-summary-label {
+  font-size: 0.82rem;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.mortgage-monthly-val {
+  font-size: 1.75rem;
+  font-weight: 800;
+  color: var(--gold-400);
+  margin: 6px 0 8px;
+}
+
+.mortgage-loan-sum {
+  font-size: 0.88rem;
+  margin-bottom: 12px;
+}
+
+.mortgage-note {
+  font-size: 0.78rem;
+  color: rgba(255, 255, 255, 0.72);
+  line-height: 1.5;
+}
+
+/* Sticky Sidebar */
+.details-sidebar {
+  position: sticky;
+  top: 100px;
+}
+
+.realtor-sticky-card {
+  background: var(--bg-secondary);
+  border-radius: var(--radius-lg);
+  padding: 28px;
+  border: 1px solid var(--border-gold);
+  box-shadow: var(--shadow-md);
+}
+
+.realtor-card-header {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: 18px;
+}
+
+.realtor-card-avatar {
+  width: 66px;
+  height: 66px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: top center;
+  border: 2px solid var(--gold-500);
+}
+
+.realtor-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--gold-600);
+  letter-spacing: 0.05em;
+}
+
+.realtor-card-name {
+  font-size: 1.35rem;
+  color: var(--emerald-900);
+}
+
+.realtor-card-agency {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.realtor-direct-contacts {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 20px;
+}
+
+.realtor-contact-line {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-primary);
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--emerald-900);
+}
+
+.realtor-contact-line svg {
+  color: var(--gold-600);
+}
+
+.viewing-form-divider {
+  text-align: center;
+  margin: 18px 0;
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--border-light);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--emerald-900);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.viewing-request-form {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.viewing-success-box {
+  background: var(--success-bg);
+  border: 1px solid rgba(31, 122, 84, 0.3);
+  border-radius: var(--radius-md);
+  padding: 20px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.success-icon {
+  color: var(--success);
+}
+
+.viewing-success-box h4 {
+  color: var(--emerald-900);
+  font-size: 1.1rem;
+}
+
+.viewing-success-box p {
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.viewing-success-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-top: 6px;
+}
+
+.security-guarantee-note {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1px dashed var(--border-light);
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.security-guarantee-note svg {
+  color: var(--gold-600);
+  flex-shrink: 0;
+}
+
+.similar-properties-section {
+  margin-top: 64px;
+}
+
+.similar-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+
+/* Lightbox */
+.lightbox-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(9, 25, 21, 0.92);
+  z-index: 3000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.lightbox-content {
+  position: relative;
+  max-width: 1100px;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.lightbox-img {
+  max-height: 82vh;
+  border-radius: var(--radius-md);
+  object-fit: contain;
+}
+
+.lightbox-close {
+  position: absolute;
+  top: -44px;
+  right: 0;
+  color: #ffffff;
+}
+
+.lightbox-nav {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.2);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.lightbox-prev {
+  left: 16px;
+}
+
+.lightbox-next {
+  right: 16px;
+}
+
+.lightbox-caption {
+  margin-top: 14px;
+  color: rgba(255, 255, 255, 0.85);
+  font-size: 0.95rem;
+}
+
+.flood-safety-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 16px;
+  background: rgba(16, 185, 129, 0.08);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  border-radius: var(--radius-md);
+  padding: 20px 24px;
+  margin-bottom: 24px;
+}
+
+.flood-safety-icon-wrap {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: rgba(16, 185, 129, 0.18);
+  color: #10b981;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.flood-safety-info h4 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #34d399;
+  margin-bottom: 6px;
+}
+
+.flood-safety-info p {
+  font-size: 0.9rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+  margin: 0;
+}
+
+@media (max-width: 1080px) {
+  .details-main-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .similar-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 680px) {
+  .key-metrics-strip,
+  .specs-table-grid,
+  .details-features-grid,
+  .mortgage-grid,
+  .similar-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .gallery-main-stage {
+    height: 300px;
+  }
+
+  .details-header-right {
+    align-items: flex-start;
+  }
+
+  .details-price-box {
+    text-align: left;
+  }
+}
