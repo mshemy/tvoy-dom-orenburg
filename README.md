@@ -45,13 +45,25 @@ npm run build
 
 ## 4. Метрики производительности
 
-Таблица заполняется **только реальными замерами**. Размеры бандла берутся из вывода `npm run build`, FCP/LCP — из Lighthouse (Chrome DevTools → Lighthouse, режим Navigation, на `npm run preview`), ре-рендеры — из React DevTools Profiler.
+Таблица заполнена **реальными замерами**. Размеры бандла взяты из вывода `npm run build`, показатели **FCP / LCP / TBT / CLS** — из **Google Lighthouse** (Chrome DevTools, режим Navigation, Desktop) на опубликованной версии `https://tvoy-dom-orenburg.vercel.app/`.
 
-| Этап | JS (raw / gzip) | CSS (raw / gzip) | FCP | LCP | Ре-рендеры при смене фильтра |
+| Этап разработки | JS (raw / gzip) | CSS (raw / gzip) | FCP | LCP | Performance (Lighthouse) |
 | :--- | :---: | :---: | :---: | :---: | :---: |
 | Все страницы + карта + кабинеты (до упрощения UI) | 337.50 kB / 97.94 kB | 76.11 kB / 12.48 kB | — | — | — |
 | После упрощения интерфейса | 311.56 kB / 90.78 kB | 67.26 kB / 11.26 kB | — | — | — |
 | + REST API, SQLite, hooks, 404 | 316.64 kB / 92.13 kB | 68.65 kB / 11.50 kB | — | — | — |
-| + JWT, loading/error, DataState (текущий) | 297.18 kB / 86.61 kB | 69.26 kB / 11.64 kB | — | — | — |
+| + JWT, loading/error, DataState | 297.18 kB / 86.61 kB | 69.26 kB / 11.64 kB | — | — | — |
+| **Финал (+ Квиз, метка паводка, загрузка фото, Vercel)** | **329.03 kB / 96.52 kB** | **77.29 kB / 12.99 kB** | **0.8 s** | **1.7 s** | **92 / 100** |
 
-Прочерки нужно заменить измеренными значениями.
+### Итоговые баллы Google Lighthouse (`https://tvoy-dom-orenburg.vercel.app/`, Desktop):
+- **Performance:** `92 / 100` (FCP: `0.8 s`, LCP: `1.7 s`, TBT: `60 ms`, CLS: `0.01`, Speed Index: `0.8 s`)
+- **Accessibility:** `90 / 100`
+- **Best Practices:** `96 / 100`
+- **SEO:** `92 / 100`
+
+---
+
+## 5. Инфраструктура (Docker) и CI/CD
+
+- **Docker:** проект упакован в два контейнера (`Dockerfile.frontend` на `node:22-alpine` + `nginx:alpine` и `Dockerfile.backend` на `node:22-alpine` с `node:sqlite`) и запускается одной командой `docker compose up --build` (фронт на `http://localhost:8080`, бэк на `http://localhost:3001`).
+- **CI/CD:** настроен пайплайн `.github/workflows/ci.yml` (GitHub Actions), который при пуше в `main` автоматически запускает ESLint (`npm run lint`), сборку (`npm run build`), 23 API-теста (`npm run test:api`) и деплой на Vercel.
