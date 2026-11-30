@@ -9,16 +9,17 @@
 Проект разработан на **React 18 + Vite** (Frontend) и **Node.js + Express + SQLite** (Backend REST API):
 
 - `src/pages/` — 11 страниц приложения (`Home`, `Catalog`, `PropertyDetails`, `About`, `Contacts`, `Login`, `Register`, `UserDashboard`, `RealtorDashboard`, `AddProperty`, `NotFound` — 404).
-- `src/components/` — переиспользуемые компоненты (`Header`, `Footer`, `Layout`, `PropertyCard`, `SearchFilters`, `YandexMap`).
+- `src/components/` — переиспользуемые компоненты (`Header`, `Footer`, `Layout`, `PropertyCard`, `SearchFilters`, `YandexMap`, `PropertyQuiz`, `DataState`).
 - `src/hooks/` — кастомные React-хуки (`useAppData.js`, `useLocalStorage.js`) для работы с REST API, состояниями `loading`, `error` и локальным кэшем.
 - `src/utils/` — вспомогательные утилиты форматирования (`formatters.js`) и HTTP-клиент (`api.js`).
-- `src/data/` — стартовые данные объектов недвижимости г. Оренбурга (`propertiesData.js`).
-- `server/` — серверная часть на **Express** (`server/index.js`) и реляционная база данных **SQLite** (`server/db.js`, `server/tvoydom.sqlite`).
+- `src/data/` — справочники и стартовые данные объектов недвижимости г. Оренбурга (`propertiesData.js`).
+- `server/` — серверная часть на **Express** (`server/index.js`), модуль безопасности (`server/auth.js`), реляционная база данных **SQLite** (`server/db.js`, `server/tvoydom.sqlite`) и хранилище фотографий (`server/uploads/`).
 
 ---
 
 ## 2. Запуск проекта
 
+### Локальный запуск (Node.js 22+)
 ```bash
 # 1. Установка зависимостей
 npm install
@@ -33,37 +34,41 @@ npm run dev
 npm run build
 ```
 
+### Запуск через Docker
+```bash
+# Сборка и запуск обоих контейнеров (Frontend: http://localhost:8080, Backend: http://localhost:3001)
+docker compose up --build
+
+# Остановка контейнеров
+docker compose down
+```
+
 ---
 
+## 3. Показатели производительности
 
-## 3. Безопасность и API
+Размеры бандла взяты из реальных сборок `npm run build`, а показатели **Google Lighthouse** измерены на опубликованной версии `https://tvoy-dom-orenburg.vercel.app/` (Chrome DevTools, режим Navigation, Desktop).
 
-- Пароли хранятся в SQLite в виде хешей **bcrypt**; клиенту пароль никогда не возвращается.
-- Авторизация по **JWT** (заголовок `Authorization: Bearer <token>`, срок 7 дней). Секрет задаётся переменной `JWT_SECRET`.
-- Роли проверяются **на сервере**: создание, изменение, удаление объектов и смена их статусов — только `realtor`; клиент видит только свои заявки и может лишь отменить собственную заявку.
-- Проверка API: `npm run server`, затем `npm run test:api` (23 проверки: 401/403/400, ролевой доступ, CRUD).
+### Динамика размера бандла по этапам разработки
 
-## 4. Метрики производительности
-
-Таблица заполнена **реальными замерами**. Размеры бандла взяты из вывода `npm run build`, показатели **FCP / LCP / TBT / CLS** — из **Google Lighthouse** (Chrome DevTools, режим Navigation, Desktop) на опубликованной версии `https://tvoy-dom-orenburg.vercel.app/`.
-
-| Этап разработки | JS (raw / gzip) | CSS (raw / gzip) | FCP | LCP | Performance (Lighthouse) |
+| Этап разработки | JS (raw) | JS (gzip) | CSS (raw) | CSS (gzip) | Изменение JS |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| Все страницы + карта + кабинеты (до упрощения UI) | 337.50 kB / 97.94 kB | 76.11 kB / 12.48 kB | — | — | — |
-| После упрощения интерфейса | 311.56 kB / 90.78 kB | 67.26 kB / 11.26 kB | — | — | — |
-| + REST API, SQLite, hooks, 404 | 316.64 kB / 92.13 kB | 68.65 kB / 11.50 kB | — | — | — |
-| + JWT, loading/error, DataState | 297.18 kB / 86.61 kB | 69.26 kB / 11.64 kB | — | — | — |
-| **Финал (+ Квиз, метка паводка, загрузка фото, Vercel)** | **329.03 kB / 96.52 kB** | **77.29 kB / 12.99 kB** | **0.8 s** | **1.7 s** | **92 / 100** |
+| 1. Все страницы + карта + кабинеты (до упрощения UI) | 337.50 kB | 97.94 kB | 76.11 kB | 12.48 kB | базовый |
+| 2. После упрощения интерфейса | 311.56 kB | 90.78 kB | 67.26 kB | 11.26 kB | −7.7% |
+| 3. + REST API, SQLite, hooks, 404 | 316.64 kB | 92.13 kB | 68.65 kB | 11.50 kB | −6.2% |
+| 4. + JWT, loading/error, DataState | 297.18 kB | 86.61 kB | 69.26 kB | 11.64 kB | −11.9% |
+| **5. Финал (+ Квиз, метка паводка, загрузка фото, Vercel)** | **329.03 kB** | **96.52 kB** | **77.29 kB** | **12.99 kB** | **−2.5%** |
 
-### Итоговые баллы Google Lighthouse (`https://tvoy-dom-orenburg.vercel.app/`, Desktop):
-- **Performance:** `92 / 100` (FCP: `0.8 s`, LCP: `1.7 s`, TBT: `60 ms`, CLS: `0.01`, Speed Index: `0.8 s`)
-- **Accessibility:** `90 / 100`
-- **Best Practices:** `96 / 100`
-- **SEO:** `92 / 100`
+### Итоговые баллы Google Lighthouse (`https://tvoy-dom-orenburg.vercel.app/`, Desktop)
 
----
-
-## 5. Инфраструктура (Docker) и CI/CD
-
-- **Docker:** проект упакован в два контейнера (`Dockerfile.frontend` на `node:22-alpine` + `nginx:alpine` и `Dockerfile.backend` на `node:22-alpine` с `node:sqlite`) и запускается одной командой `docker compose up --build` (фронт на `http://localhost:8080`, бэк на `http://localhost:3001`).
-- **CI/CD:** настроен пайплайн `.github/workflows/ci.yml` (GitHub Actions), который при пуше в `main` автоматически запускает ESLint (`npm run lint`), сборку (`npm run build`), 23 API-теста (`npm run test:api`) и деплой на Vercel.
+| Метрика | Значение | Норма Google |
+| :--- | :---: | :---: |
+| **Performance** | **92 / 100** | 90–100 |
+| **Accessibility** | **90 / 100** | 90–100 |
+| **Best Practices** | **96 / 100** | 90–100 |
+| **SEO** | **92 / 100** | 90–100 |
+| **FCP (First Contentful Paint)** | **0.8 s** | ≤ 1.8 s |
+| **LCP (Largest Contentful Paint)** | **1.7 s** | ≤ 2.5 s |
+| **TBT (Total Blocking Time)** | **60 ms** | ≤ 200 ms |
+| **CLS (Cumulative Layout Shift)** | **0.01** | ≤ 0.1 |
+| **Speed Index** | **0.8 s** | ≤ 3.4 s |
